@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Rahi's Kisan Mitra</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#FBF8EF;--surface:#fff;--brand:#4A7C59;--clay:#D96C4A;--gold:#B98A1C;--ink:#2D2A26;--muted:#8A857C;--line:#EBE6D8}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Poppins','Noto Sans Devanagari',sans-serif}
+body{background:#EAE3CF;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.hint{font-size:13px;color:#6b6557;margin-bottom:12px}
+.phone{position:relative;width:100%;max-width:420px;height:min(880px,94vh);background:var(--canvas);border:10px solid #191919;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(40,35,20,.35)}
+@media(max-width:480px){body{padding:0}.hint{display:none}.phone{height:100dvh;border:none;border-radius:0;box-shadow:none}}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tb-left{display:flex;gap:10px;align-items:center}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:19px}
+.app-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.1}
+.loc{font-size:11px;color:var(--muted);cursor:pointer}
+.tb-right{display:flex;gap:8px;align-items:center}
+.icon-btn{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:15px}
+.bell-badge{position:absolute;top:-5px;right:-5px;background:var(--clay);color:#fff;border-radius:10px;font-size:9px;padding:1px 5px;font-weight:700;min-width:14px;text-align:center}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#F3EEDD;font-weight:700;border:none;cursor:pointer}
+#main{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.screen{display:none}.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pad{padding:16px;display:flex;flex-direction:column;gap:14px}
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;background:var(--surface)}
+.ticker-track{display:flex;gap:26px;width:max-content;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ti{font-size:12px;color:var(--muted);white-space:nowrap}.ti b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(60,50,20,.04)}
+.alert-card{background:#FCEFE8;border-color:#E7A28A;flex-direction:row;gap:10px;align-items:flex-start}
+.success{background:#EAF4EA;border-color:#BCD8BC;flex-direction:row;gap:10px}
+.tappable{cursor:pointer;transition:transform .15s}.tappable:active{transform:scale(.97)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:var(--ink);cursor:pointer}
+.qa:active{transform:scale(.95)}
+.fc{align-items:center;text-align:center;padding:10px 2px}.fc-e{font-size:20px}
+.btn{width:100%;background:var(--brand);color:#F3EEDD;border:none;border-radius:12px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{background:none;border:none;color:var(--brand);font-weight:700;font-size:12.5px;cursor:pointer;padding:0}
+.center{text-align:center;margin:4px auto}
+.tiny{font-size:11px;color:var(--muted)}.big{font-size:18px;font-weight:700;color:var(--ink)}
+.up{color:var(--brand);font-weight:700;font-style:normal}.down{color:var(--clay);font-weight:700;font-style:normal}
+.section-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center}
+.greet{font-size:21px;color:var(--ink)}.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.live-row{display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--clay)}.live-dot.on{background:var(--brand);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.refresh{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer;color:var(--ink)}
+.spin{display:inline-block;animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.drop{display:flex;align-items:center;justify-content:center;height:150px;border:1.5px dashed #B9AE84;border-radius:14px;background:var(--canvas);cursor:pointer;overflow:hidden;text-align:center;color:var(--muted)}
+.drop img{width:100%;height:100%;object-fit:cover}
+.advice{padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.buyer{flex-direction:row;justify-content:space-between;align-items:center;margin-bottom:8px}
+.b-av{width:38px;height:38px;border-radius:50%;background:var(--clay);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.choice{display:flex;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;font-size:13px}
+.choice.sel{background:#FBF3DF;border-color:var(--gold)}
+.mi{padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px;text-align:left;cursor:pointer}.mi:last-child{border:none}
+.center-col{align-items:center;text-align:center}
+.logout{background:none;border:none;color:var(--clay);font-weight:700;font-size:14px;cursor:pointer;margin-top:10px}
+.bnav{display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);cursor:pointer;padding:4px}
+.nav-btn.active{color:var(--brand);font-weight:700}
+#toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 14px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;z-index:99}
+.admin-head{display:flex;justify-content:space-between;align-items:center;background:var(--brand);color:#fff;padding:14px 16px}
+.admin-head b{font-size:15px}
+.admin-head button{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600}
+.admin-tabs{display:flex;gap:5px;padding:10px 16px 0;overflow-x:auto}
+.atab{flex:1;padding:8px 2px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;min-width:60px}
+.atab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab-badge{background:var(--clay);color:#fff;border-radius:10px;font-size:9px;padding:1px 5px;margin-left:3px;display:none}
+.input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:var(--surface);color:var(--ink);outline:none}
+.input:focus{border-color:var(--brand)}
+textarea.input{resize:none;height:64px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vstack{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.sm-btn{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%}
+.danger{background:#FCEFE8;color:var(--clay);border:1px solid #E7A28A;border-radius:8px;padding:6px 8px;cursor:pointer;font-size:12px}
+.verify-btn{border-radius:8px;padding:6px 10px;cursor:pointer;font-size:11.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.verify-btn.on{background:#EAF4EA;color:var(--brand);border-color:#BCD8BC}
+.chip{font-size:9.5px;padding:2px 6px;border-radius:10px;font-weight:700;white-space:nowrap}
+.chip-ok{background:#EAF4EA;color:var(--brand)}
+.chip-pend{background:#FCEFE8;color:var(--clay)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{font-size:20px;color:var(--ink)}
+.act{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;align-items:flex-start}
+.act:last-child{border:none}
+.hist{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}
+.loading-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px;color:var(--muted)}
+.loader{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:rot 1s linear infinite}
+.role-tabs{display:flex;gap:8px;margin-bottom:12px}
+.role-tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer;text-align:center}
+.role-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="hint">Rahi's Kisan Mitra — Cloud Synced</div>
+<div class="phone">
+
+<header class="topbar" id="topbar" style="display:none">
+  <div class="tb-left">
+    <div class="logo">🌱</div>
+    <div><div class="app-name">Rahi's Kisan Mitra</div><div class="loc" id="tb-loc" onclick="getKisanLocation()">📍 Location set karein</div></div>
+  </div>
+  <div class="tb-right">
+    <button class="icon-btn" onclick="go('notif')">🔔<span class="bell-badge" id="bell-badge">0</span></button>
+    <button class="avatar" id="tb-avatar" onclick="go('profile')">?</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= LOADING ================= -->
+<section class="screen active" id="screen-loading">
+  <div class="loading-screen"><div class="loader"></div><div>Rahi's Kisan Mitra load ho raha hai…</div></div>
+</section>
+
+<!-- ================= AUTH ================= -->
+<section class="screen" id="screen-auth">
+  <div class="pad center-col" style="justify-content:center;min-height:80%">
+    <div class="logo" style="width:60px;height:60px;font-size:28px;margin:0 auto 12px">🌱</div>
+    <h1 style="font-size:22px;color:var(--ink)">Rahi's Kisan Mitra</h1>
+    <p class="tiny">Kisanon aur Buyers ka digital saathi</p>
+    
+    <div class="role-tabs" style="width:100%;margin-top:20px">
+      <button class="role-tab active" id="rt-login" onclick="authMode('login')">Login</button>
+      <button class="role-tab" id="rt-reg" onclick="authMode('register')">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="auth-login" style="width:100%">
+      <input class="input" id="al-email" type="email" placeholder="Email">
+      <input class="input" id="al-pass" type="password" placeholder="Password" style="margin-top:8px">
+      <button class="btn" onclick="doLogin()">🔐 Login</button>
+      <div class="tiny" style="margin-top:12px;text-align:center">Admin: <b>talibrahi03@gmail.com</b> (pehli baar login par auto-admin)</div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="auth-register" style="width:100%;display:none">
+      <div class="role-tabs">
+        <button class="role-tab active" id="rr-kisan" onclick="regRole('kisan')">👨‍🌾 Kisan</button>
+        <button class="role-tab" id="rr-buyer" onclick="regRole('buyer')">🤝 Buyer</button>
+      </div>
+      <input class="input" id="ar-name" placeholder="Naam">
+      <input class="input" id="ar-email" type="email" placeholder="Email" style="margin-top:8px">
+      <input class="input" id="ar-phone" type="tel" placeholder="📞 Phone number" style="margin-top:8px">
+      <input class="input" id="ar-pass" type="password" placeholder="Password (min 6)" style="margin-top:8px">
+      
+      <!-- Kisan specific -->
+      <div id="kisan-fields">
+        <input class="input" id="ar-village" placeholder="Gaon / Shehar" style="margin-top:8px">
+        <input class="input" id="ar-crops" placeholder="Faslein (e.g. धान, गेहूं)" style="margin-top:8px">
+      </div>
+      
+      <!-- Buyer specific -->
+      <div id="buyer-fields" style="display:none">
+        <input class="input" id="ar-company" placeholder="Company / Buyer naam" style="margin-top:8px">
+        <input class="input" id="ar-loc" placeholder="Location (e.g. Patna)" style="margin-top:8px">
+        <div class="fgrid" style="margin-top:8px">
+          <input class="input" id="ar-offer" type="number" placeholder="₹ Offer / qtl">
+          <input class="input" id="ar-qty" placeholder="Kitna kharidenge (quintal)">
+        </div>
+        <div class="tiny" style="color:var(--clay);margin-top:6px">⏳ Buyer registration admin approval ke baad active hoga</div>
+      </div>
+
+      <button class="btn" onclick="doRegister()">📝 Register</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FARMER: HOME ================= -->
+<section class="screen" id="screen-home">
+  <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+  <div class="pad">
+    <div><h1 class="greet" id="kisan-greet">Namaste 🌾</h1><p class="sub">आज का खेत-काम शुरू करें</p></div>
+    <div class="card alert-card" id="alert-home"></div>
+    <div class="grid2">
+      <div class="card tappable" id="home-topcard" onclick="go('mandi')"></div>
+      <div class="card tappable" id="home-buyercard" onclick="go('kharidar')"></div>
+    </div>
+    <div>
+      <div class="section-label">Quick access</div>
+      <div class="grid4">
+        <button class="qa" onclick="go('mandi')">📊<span>Mandi Bhav</span></button>
+        <button class="qa" onclick="go('salah')">📷<span>Fasal Salah</span></button>
+        <button class="qa" onclick="go('mausam')">🌦️<span>Mausam</span></button>
+        <button class="qa" onclick="go('kharidar')">🤝<span>Kharidar</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARMER: NOTIF -->
+<section class="screen" id="screen-notif">
+  <div class="pad">
+    <button class="link" onclick="go('home')">‹ Back</button>
+    <div class="section-label">🔔 Notifications</div>
+    <div id="notif-list"></div>
+  </div>
+</section>
+
+<!-- FARMER: MANDI -->
+<section class="screen" id="screen-mandi">
+  <div class="pad">
+    <div class="section-label" style="margin:0">Mandi Bhav · LIVE</div>
+    <div class="live-row"><span class="live-dot on"></span><span class="tiny">Live · auto 5s</span>
+      <button class="refresh" onclick="refreshData()"><span class="ref-ico">🔄</span> Refresh</button></div>
+    <div id="mandi-list"></div>
+  </div>
+</section>
+
+<!-- FARMER: SALAH -->
+<section class="screen" id="screen-salah">
+  <div class="pad">
+    <div class="section-label">Fasal Salah</div>
+    <div class="card">
+      <label class="drop"><input type="file" accept="image/*" id="file" hidden><div id="drop-inner">📷<p class="tiny" style="margin-top:6px">पत्ती या फसल की फोटो डालें</p></div></label>
+      <button class="btn" id="analyze" disabled onclick="analyze()">🔬 जांच करें</button>
+    </div>
+    <div id="results" hidden>
+      <div class="card" style="background:#FBF3DF;border-color:#E9CE8C;flex-direction:row;justify-content:space-between"><div><b>Patti Jhulsa (Leaf Blast)</b><div class="tiny">गंभीरता: मध्यम · धान</div></div><span style="color:var(--gold);font-weight:700">84%</span></div>
+      <div class="card" style="margin-top:10px">
+        <div class="section-label">तुरंत क्या करें</div>
+        <ul class="advice"><li>प्रभावित पत्तियाँ हटा दें</li><li>यूरिया कम करें</li><li>Tricyclazole छिड़काव करें</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARMER: MAUSAM -->
+<section class="screen" id="screen-mausam">
+  <div class="pad">
+    <div class="section-label" style="margin:0">Mausam · LIVE 📡</div>
+    <div class="live-row"><span class="live-dot on"></span><span class="tiny">Live</span>
+      <button class="refresh" onclick="refreshData()"><span class="ref-ico">🔄</span> Refresh</button></div>
+    <div class="card" id="wx-now"></div>
+    <div class="card alert-card" id="alert-mausam"></div>
+    <div class="grid4" id="forecast"></div>
+  </div>
+</section>
+
+<!-- FARMER: KHARIDAR -->
+<section class="screen" id="screen-kharidar">
+  <div class="pad">
+    <div class="section-label">🤝 Deal Requests</div>
+    <div id="deal-requests"></div>
+    <div class="section-label">📦 Meri Final Deals</div>
+    <div id="kisan-deals"></div>
+    <div class="section-label">List बनाएं</div>
+    <div id="kh-select">
+      <div class="card"><b>अपना अनाज बेचें</b>
+        <div id="crop-choices"></div>
+        <input class="input" id="kl-qty" placeholder="Kitna bechna hai? (quintal)" style="margin-top:8px">
+        <button class="btn" id="list-btn" disabled onclick="listCrop()">List बनाएं</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARMER: PROFILE -->
+<section class="screen" id="screen-profile">
+  <div class="pad center-col">
+    <button class="link" onclick="go('home')">‹ Back</button>
+    <div class="avatar" id="pf-avatar" style="width:80px;height:80px;font-size:30px">?</div>
+    <h2 id="pf-name" style="font-size:20px">—</h2>
+    <p class="tiny" id="pf-meta">—</p>
+    <div class="card" style="width:100%" id="pf-menu"></div>
+    <button class="logout" onclick="doLogout()">Logout</button>
+  </div>
+</section>
+
+<!-- BUYER: DASHBOARD -->
+<section class="screen" id="screen-buyer-dash">
+  <div class="admin-head" style="background:var(--clay)"><b>🤝 Buyer Panel</b><button onclick="doLogout()">Logout</button></div>
+  <div class="pad">
+    <div class="card" id="bd-profile"></div>
+    <div class="card alert-card" id="bd-pending" hidden>⏳ <div><b>Verification pending</b><div class="tiny">Admin approve karega tab features khulengi.</div></div></div>
+    <div id="bd-approved" hidden>
+      <div class="section-label">🌾 Fasal-wise rate (khud YA ⚡ live mandi)</div>
+      <div id="bd-rates"></div>
+      <div class="section-label" style="margin-top:14px">📦 Mere Deals</div>
+      <div id="bd-deals"></div>
+      <div class="section-label" style="margin-top:14px">🌾 Kisan Listings (📍 doori ke saath)</div>
+      <div id="bd-listings"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN: PANEL -->
+<section class="screen" id="screen-admin">
+  <div class="admin-head"><b>🛡️ Admin Panel</b><button onclick="doLogout()">Logout</button></div>
+  <div class="admin-tabs">
+    <button class="atab active" data-p="dash" onclick="adminTab('dash')">Dashboard</button>
+    <button class="atab" data-p="crops" onclick="adminTab('crops')">Crops</button>
+    <button class="atab" data-p="alerts" onclick="adminTab('alerts')">Alerts<span class="tab-badge" id="al-badge"></span></button>
+    <button class="atab" data-p="buyers" onclick="adminTab('buyers')">Buyers<span class="tab-badge" id="kh-badge"></span></button>
+    <button class="atab" data-p="users" onclick="adminTab('users')">Users</button>
+  </div>
+  <div class="pad">
+    <div class="apanel" id="panel-dash">
+      <div class="stat-grid">
+        <div class="stat"><div class="tiny">👨‍🌾 Kisan</div><b id="st-k">0</b></div>
+        <div class="stat"><div class="tiny">🤝 Buyers</div><b id="st-b">0</b></div>
+        <div class="stat"><div class="tiny">⏳ Pending</div><b id="st-p" style="color:var(--clay)">0</b></div>
+        <div class="stat"><div class="tiny">🎉 Deals</div><b id="st-d" style="color:var(--brand)">0</b></div>
+      </div>
+      <div class="card" style="
